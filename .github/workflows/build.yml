@@ -11,6 +11,13 @@ on:
         description: arm64-v8a
         type: boolean
         default: false
+      lock_rmx1921:
+        description: "Kunci source RMX1921 (tidak mem-build)"
+        type: boolean
+        default: false
+      device_branch: { description: Branch device tree, default: lineage-24.0 }
+      vendor_branch: { description: Branch vendor, default: 15 }
+      kernel_branch: { description: Branch kernel }
 
 permissions:
   contents: write
@@ -22,13 +29,33 @@ concurrency:
 
 jobs:
   x86-64:
-    if: github.ref_type == 'branch' && inputs.x86_64
+    if: github.ref_type == 'branch' && inputs.x86_64 && !inputs.lock_rmx1921
     uses: ./.github/workflows/build-abi.yml
     with:
       abi: x86_64
 
   arm64:
-    if: github.ref_type == 'branch' && inputs['arm64-v8a']
+    if: github.ref_type == 'branch' && inputs['arm64-v8a'] && !inputs.lock_rmx1921
     uses: ./.github/workflows/build-abi.yml
     with:
       abi: arm64-v8a
+
+  lock-rmx1921:
+    if: github.ref_type == 'branch' && inputs.lock_rmx1921
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Kunci device, vendor, kernel
+        env:
+          DEVICE_BRANCH: ${{ inputs.device_branch }}
+          VENDOR_BRANCH: ${{ inputs.vendor_branch }}
+          KERNEL_BRANCH: ${{ inputs.kernel_branch }}
+        run: python3 scripts/lock_device.py
+      - name: Simpan ke branch rmx1921
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout -B rmx1921
+          git commit -am "Kunci source RMX1921"
+          git push -f origin rmx1921
+          git show --stat HEAD >> "$GITHUB_STEP_SUMMARY"
