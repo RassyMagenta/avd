@@ -1275,4 +1275,7 @@
   <project path="lineage/wiki" name="LineageOS/lineage_wiki" groups="infra" revision="67a8877ab60caccc6a85a2ef039e0bb50c16944f" upstream="refs/heads/main" />
   <project path="lineage/contributors-cloud-generator" name="LineageOS/contributors-cloud-generator" groups="tools" revision="68b3aa8a899337047ef18b22baa91dea54d9bb18" upstream="refs/heads/main" />
   <project path="lineage/scripts" name="LineageOS/scripts" groups="tools" revision="c2af5e2999162edce555ac267783eb4009fe450e" upstream="refs/heads/main" />
+  <project path="device/realme/RMX1921" name="RassyMagenta/device_realme_RMX1921" revision="77a91f8427d03a660d60a191bc4d970576bc6766" upstream="refs/heads/lineage-24.0" />
+  <project path="vendor/realme/RMX1921" name="YouSummoner/vendor_realme_RMX1921" revision="c0d46bd892dde0420fc491691ffb70c4ee07f5cc" upstream="refs/heads/15" />
+  <project path="kernel/realme/sdm710" name="RassyMagenta/android_kernel_realme_sdm710" revision="af02ac236937bf089ba51456352bdea607722a49" upstream="refs/heads/17KSU" />
 </manifest>

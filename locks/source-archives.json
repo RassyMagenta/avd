@@ -19,6 +19,9 @@
   "device/lineage/sepolicy": {
     "sha256": "47c8212afd5c01eaee69651e6152a8554456119067c46cff2d3c1c4c21d0815a"
   },
+  "device/realme/RMX1921": {
+    "sha256": "35c9ee5e6df30ead0f175a82f3e7085590cd797b3b2e75b3cc9baeb8cc2b3a46"
+  },
   "external/golang-protobuf": {
     "sha256": "0d388112a02e2ed877b2166f4f308aa371f062070d8bab35c670a962d529c834",
     "tree": "7491db0593370a208c0222ca1913cf9e7b0e97bf"
@@ -66,7 +69,13 @@
   "frameworks/base": {
     "sha256": "a57a7233bede76f9487707268ff50025a0e8f721203021ed591c5a52e9bf4fb5"
   },
+  "kernel/realme/sdm710": {
+    "sha256": "b7874d34a516b670e2d07aaf26d255e970811001dd92de23c74718cc2f39c9cb"
+  },
   "vendor/lineage": {
     "sha256": "62bfe0db32d982715cdc55ab8778bb6d08d1ada9727ce0d9a997425aa9cbe755"
+  },
+  "vendor/realme/RMX1921": {
+    "sha256": "6211fa5d738874b1b220435f1e597c1a406c180bbc53ba2b3fb6941cb4b7acb7"
   }
 }
